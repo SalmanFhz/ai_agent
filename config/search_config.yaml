@@ -1,0 +1,349 @@
+# Search Configuration for AI Research Agent
+# This file contains advanced search settings and engine configurations
+
+# Search Engine Settings
+search:
+  # Primary search engines to use (in order of preference)
+  engines:
+    - "duckduckgo"
+    # Note: Add other engines here when implemented
+    # - "google"
+    # - "bing"
+    # - "searx"
+  
+  # Maximum number of results to retrieve per search
+  max_results: 15
+  
+  # Time range for search results
+  # Options: "day", "week", "month", "year", "all"
+  time_range: "month"
+  
+  # Search region/locale
+  # Format: "country-language" (e.g., "us-en", "uk-en", "de-de")
+  region: "us-en"
+  
+  # Safe search setting
+  # Options: "strict", "moderate", "off"
+  safe_search: "moderate"
+  
+  # Minimum relevance score (0.0 to 1.0)
+  min_relevance_score: 0.3
+  
+  # Search result ranking weights
+  ranking:
+    title_weight: 2.0        # Weight for title matches
+    snippet_weight: 1.0      # Weight for snippet matches
+    url_weight: 0.5          # Weight for URL quality indicators
+    domain_weight: 0.5       # Weight for domain authority
+    freshness_weight: 0.3    # Weight for content freshness
+
+# Advanced Search Features
+advanced:
+  # Enable semantic search (if available)
+  enable_semantic_search: false
+  
+  # Enable query expansion
+  enable_query_expansion: true
+  
+  # Maximum query variations to try
+  max_query_variations: 3
+  
+  # Enable auto-correction of search terms
+  enable_spell_correction: true
+  
+  # Search suggestions
+  enable_suggestions: true
+  max_suggestions: 10
+
+# Content Filtering
+filtering:
+  # Minimum word count for articles
+  min_word_count: 200
+  
+  # Maximum word count for articles
+  max_word_count: 10000
+  
+  # Content quality filters
+  quality_filters:
+    # Skip pages with excessive ads/popups
+    skip_ad_heavy_pages: true
+    
+    # Skip pages with poor readability scores
+    min_readability_score: 0.4
+    
+    # Skip pages with duplicate content
+    skip_duplicates: true
+    
+    # Skip pages with mostly navigation/menu content
+    skip_navigation_heavy: true
+  
+  # Domain filtering
+  domain_filters:
+    # Preferred domains (higher ranking)
+    preferred_domains:
+      - "wikipedia.org"
+      - "*.edu"
+      - "*.gov"
+      - "*.org"
+      - "arxiv.org"
+      - "scholar.google.com"
+      - "researchgate.net"
+      - "nature.com"
+      - "science.org"
+      - "ieee.org"
+      - "acm.org"
+    
+    # Blocked domains
+    blocked_domains:
+      - "*.ads.*"
+      - "*.advertisement.*"
+      - "clickbait.*"
+      - "spam.*"
+    
+    # Language-specific domains
+    english_domains_only: true
+
+# Rate Limiting & Performance
+performance:
+  # Delay between requests (seconds)
+  request_delay: 1.5
+  
+  # Maximum concurrent requests
+  max_concurrent: 3
+  
+  # Request timeout (seconds)
+  timeout: 20
+  
+  # Retry configuration
+  retry:
+    max_attempts: 3
+    base_delay: 2
+    max_delay: 10
+    backoff_factor: 2
+  
+  # Caching settings
+  cache:
+    enabled: true
+    ttl: 3600  # Cache time-to-live in seconds (1 hour)
+    max_entries: 1000
+    cache_search_results: true
+    cache_content: true
+
+# Search Result Enhancement
+enhancement:
+  # Extract additional metadata
+  extract_metadata: true
+  
+  # Extract author information
+  extract_authors: true
+  
+  # Extract publication dates
+  extract_dates: true
+  
+  # Extract keywords/tags
+  extract_keywords: true
+  
+  # Extract images
+  extract_images: true
+  max_images_per_result: 5
+  
+  # Extract related links
+  extract_links: true
+  max_links_per_result: 10
+  
+  # Generate content summaries
+  generate_summaries: true
+  summary_length: 200
+
+# Specialized Search Types
+specialized:
+  # Academic search settings
+  academic:
+    enabled: true
+    preferred_sources:
+      - "scholar.google.com"
+      - "arxiv.org"
+      - "pubmed.ncbi.nlm.nih.gov"
+      - "ieee.org"
+      - "acm.org"
+      - "springer.com"
+      - "sciencedirect.com"
+      - "jstor.org"
+    
+    # Academic-specific filters
+    min_citation_count: 0
+    peer_reviewed_only: false
+    recent_papers_weight: 1.2
+  
+  # News search settings
+  news:
+    enabled: true
+    max_age_days: 30
+    preferred_sources:
+      - "reuters.com"
+      - "ap.org"
+      - "bbc.com"
+      - "npr.org"
+      - "cnn.com"
+      - "nytimes.com"
+      - "washingtonpost.com"
+    
+    # News-specific filters
+    exclude_opinion: false
+    exclude_sports: true
+    exclude_entertainment: true
+  
+  # Technical documentation search
+  technical:
+    enabled: true
+    preferred_sources:
+      - "*.readthedocs.io"
+      - "github.com"
+      - "stackoverflow.com"
+      - "developer.mozilla.org"
+      - "docs.python.org"
+      - "*.documentation.*"
+    
+    # Technical content filters
+    code_examples_preferred: true
+    api_documentation_weight: 1.3
+
+# Search Query Processing
+query_processing:
+  # Automatic query enhancement
+  auto_enhance: true
+  
+  # Add contextual terms
+  add_context_terms: true
+  
+  # Query preprocessing
+  preprocessing:
+    # Remove stop words for better matching
+    remove_stop_words: false
+    
+    # Expand abbreviations
+    expand_abbreviations: true
+    
+    # Add synonyms
+    add_synonyms: true
+    
+    # Normalize text
+    normalize_text: true
+  
+  # Query templates for different search types
+  templates:
+    definition: '"{query}" definition OR meaning OR "what is {query}"'
+    comparison: '"{query}" comparison OR "pros and cons" OR versus'
+    tutorial: '"{query}" tutorial OR guide OR "how to"'
+    research: '"{query}" research OR study OR analysis OR findings'
+    latest: '"{query}" 2024 OR 2025 OR latest OR recent OR new'
+
+# Language and Localization
+localization:
+  # Primary language for results
+  primary_language: "en"
+  
+  # Fallback languages (if primary not available)
+  fallback_languages:
+    - "en-us"
+    - "en-gb"
+  
+  # Content language detection
+  detect_language: true
+  
+  # Filter results by language
+  language_filtering: true
+  
+  # Translation settings (if needed)
+  translation:
+    enabled: false
+    target_language: "en"
+    confidence_threshold: 0.8
+
+# Monitoring and Analytics
+monitoring:
+  # Log search queries and results
+  log_searches: true
+  
+  # Track search performance metrics
+  track_performance: true
+  
+  # Monitor search result quality
+  quality_monitoring: true
+  
+  # Alert thresholds
+  alerts:
+    low_result_count_threshold: 3
+    high_error_rate_threshold: 0.2
+    slow_response_threshold: 30  # seconds
+  
+  # Statistics to collect
+  collect_stats:
+    - "query_count"
+    - "result_count"
+    - "response_time"
+    - "success_rate"
+    - "cache_hit_rate"
+
+# Content Extraction Settings
+extraction:
+  # Content extraction methods (in order of preference)
+  methods:
+    - "newspaper3k"
+    - "beautifulsoup"
+    - "selenium"  # Only if enabled
+  
+  # Extraction timeouts
+  extraction_timeout: 15
+  
+  # Content validation
+  validation:
+    min_content_length: 100
+    max_content_length: 50000
+    require_title: true
+    require_text: true
+  
+  # Content cleaning
+  cleaning:
+    remove_ads: true
+    remove_navigation: true
+    remove_comments: true
+    remove_social_widgets: true
+    normalize_whitespace: true
+
+# Error Handling
+error_handling:
+  # Graceful degradation
+  continue_on_errors: true
+  
+  # Maximum errors before stopping
+  max_errors: 5
+  
+  # Error recovery strategies
+  recovery:
+    retry_failed_requests: true
+    fallback_to_cached: true
+    skip_problematic_sources: true
+  
+  # Error logging
+  log_errors: true
+  detailed_error_logs: true
+
+# Development and Testing
+development:
+  # Debug mode
+  debug_mode: false
+  
+  # Verbose logging
+  verbose_logging: false
+  
+  # Test mode (use limited results)
+  test_mode: false
+  test_max_results: 3
+  
+  # Mock responses (for testing)
+  mock_responses: false
+  
+  # Save raw responses
+  save_raw_responses: false
+  raw_response_directory: "debug/raw_responses"

@@ -1,0 +1,26 @@
+# Model Configuration
+
+# Local LLM Settings
+ollama:
+  models:
+    - name: "gemma3:latest"
+      description: "General purpose, good balance"
+      recommended_for: ["research", "summary"]
+    - name: "qwen3:4b "
+      description: "Fast and efficient"
+      recommended_for: ["classification", "extraction"]
+
+# Model Parameters
+parameters:
+  temperature: 0.7
+  top_p: 0.9
+  top_k: 40
+  repeat_penalty: 1.1
+  max_tokens: 4096
+
+# Fallback Models (if primary unavailable)
+fallback:
+  enabled: true
+  models:
+    - "gemma3:latest"
+    - "qwen3:4b "
